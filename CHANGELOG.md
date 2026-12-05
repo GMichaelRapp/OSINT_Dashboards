@@ -2,6 +2,18 @@
 
 Changes to the OSINT Dashboard Builder, newest first.
 
+## 1.3 — 4 December 2026
+
+- **Export for Substack** (File menu). Substack runs no embedded pages, so each panel goes into a post as a picture: drawn at Substack's column width (1440 pixels) or wide (2200), light or dark, with the panel's sources, any dispute, and the title and address of the interactive version under it. Tables say how many rows they leave out, timelines how many events. Maps keep their basemap and key.
+- Each picture can be copied straight into the Substack editor, or saved; **Save everything** gives a .zip of the pictures, a share picture and a post kit.
+- The **post kit** lists, for each picture, its file, a link to its panel on the live page, alt text (with the chart's numbers), and a caption.
+- Videos from YouTube or Vimeo, and Spotify, SoundCloud and Datawrapper embeds in media panels, go in as links, which Substack embeds by itself.
+- A **share picture**, 1200 × 630: title, summary, the first three figures, byline and address. For link previews, and as a Substack post's social image.
+- **Embed on another site** (File menu). Embed code for the whole dashboard, one section, or one panel, in the reader's colors or always light or dark. One version grows and shrinks to fit; one is the frame alone, for sites that strip scripts.
+- A published page opened with `?embed=p3`, `?embed=section:money` or `?embed=all` shows just that, without the app bar, with a link to the full dashboard.
+- **Page & style → Sharing:** the published address and the share picture. An exported page now carries its own title and summary, and with an address, link-preview tags (Open Graph and Twitter cards), a canonical link, and a pointer to an `oembed.json`, which the embed dialog saves.
+- Dashboard files keep `meta.url` and `meta.share`; files from earlier versions open as they are.
+
 ## 1.2.2 — 25 November 2026
 
 - **About this tool.** The version number beside the name opens a box with a quick start, what’s new in the last three versions, and where the tool comes from. It opens by itself on a first visit and once after each update, never in a published page.
