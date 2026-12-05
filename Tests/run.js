@@ -155,5 +155,40 @@ ok(mrows.some((m) => /^check: Panel m3.* has no description for screen readers/.
 ok(!mrows.some((m) => /^fix: Panel m3 has no citation/.test(m)), 'a panel citation covers a gallery');
 ok(!mrows.some((m) => /Source s1 is not cited/.test(m)), 'item citations count as uses of a source');
 
+// ---- 9. Sharing: the published address, embeds, link previews, the zip ----
+eq(['https://you.github.io/dash/', 'http://you.github.io/dash/#p3', ' https://x.org/a b ', 'javascript:alert(1)', 'ftp://x.org/', ''].map(DB.pageURL), ['https://you.github.io/dash/', 'https://you.github.io/dash/', '', '', '', ''], 'published addresses are https and drop the #part');
+eq(DB.absURL('share.png', 'https://you.github.io/dash/'), 'https://you.github.io/dash/share.png', 'a file next to the page, from a folder address');
+eq(DB.absURL('share.png', 'https://you.github.io/dash/index.html'), 'https://you.github.io/dash/share.png', 'a file next to the page, from a file address');
+eq(DB.absURL('https://cdn.x.org/s.png', 'https://you.github.io/dash/'), 'https://cdn.x.org/s.png', 'a full address stays as it is');
+eq(DB.absURL('share.png', ''), '', 'no address, no absolute link');
+eq(DB.embedSrc('https://you.github.io/dash/', 'p3', ''), 'https://you.github.io/dash/?embed=p3', 'a panel embed address');
+eq(DB.embedSrc('https://you.github.io/dash/?v=2#x', 'section:main', 'dark'), 'https://you.github.io/dash/?v=2&embed=section:main&theme=dark', 'a section embed address keeps the query and sets the theme');
+eq(DB.embedSrc('https://you.github.io/dash/', 'all', 'auto'), 'https://you.github.io/dash/?embed=all', 'the whole dashboard');
+eq(DB.parseEmbed('?embed=p3&theme=dark'), { kind: 'panel', id: 'p3', theme: 'dark' }, 'reads a panel embed');
+eq(DB.parseEmbed('?embed=section:main'), { kind: 'section', id: 'main', theme: '' }, 'reads a section embed');
+eq(DB.parseEmbed('?embed'), { kind: 'all', id: '', theme: '' }, 'a bare embed is the whole dashboard');
+eq(DB.parseEmbed('?embed=<x>'), { kind: 'all', id: '', theme: '' }, 'an odd embed value falls back to the whole dashboard');
+eq(DB.parseEmbed('?theme=dark'), null, 'no embed parameter, no embed');
+const ec = DB.embedCode({ base: 'https://you.github.io/dash/', what: 'p3', title: 'Bitcoin "seized"', height: 480 });
+ok(/^<iframe src="https:\/\/you\.github\.io\/dash\/\?embed=p3" title="Bitcoin &quot;seized&quot;" width="100%" height="480"/.test(ec.plain), 'the plain embed is a frame with the title escaped');
+ok(/data-osint-dashboard><\/iframe>\n<script>/.test(ec.fit) && /osint-dashboard:height/.test(ec.fit), 'the fitting embed carries the resize script');
+eq(DB.embedCode({ base: '', what: 'p3' }), null, 'no address, no embed code');
+const oe = JSON.parse(DB.oembed({ title: 'T', byline: 'G. M. Rapp' }, 'https://you.github.io/dash/', 700, 'https://you.github.io/dash/share.png'));
+eq([oe.version, oe.type, oe.height, oe.author_name, oe.thumbnail_url], ['1.0', 'rich', 700, 'G. M. Rapp', 'https://you.github.io/dash/share.png'], 'oEmbed file');
+ok(/^<iframe src="https:\/\/you\.github\.io\/dash\/\?embed=all"/.test(oe.html), 'oEmbed html is a frame of the whole dashboard');
+const ht = DB.headTags({ title: 'A <b>', dek: 'Built from **court** [records](https://x.org).', url: 'https://you.github.io/dash/', share: 'share.png', byline: 'Me' });
+ok(/<title>A &lt;b&gt;<\/title>/.test(ht), 'the page title is escaped');
+ok(/og:description" content="Built from court records\."/.test(ht), 'the description is plain text');
+ok(/og:image" content="https:\/\/you\.github\.io\/dash\/share\.png"/.test(ht) && /summary_large_image/.test(ht), 'a share picture becomes the preview image');
+ok(/json\+oembed" href="https:\/\/you\.github\.io\/dash\/oembed\.json"/.test(ht), 'the page points to its oEmbed file');
+ok(!/og:image|canonical/.test(DB.headTags({ title: 'T', dek: '' })), 'no address, no preview image or canonical link');
+eq(DB.normalize({ panels: [], meta: { url: 'http://x.org/d/#a', share: 'data:image/png;base64,AAAA' } }, T.TEXT_KEYS).project.meta.url, 'https://x.org/d/', 'the published address is kept, cleaned');
+eq(DB.normalize({ panels: [], meta: { share: 'data:image/png;base64,AAAA' } }, T.TEXT_KEYS).project.meta.share, '', 'a share picture must be an address, not kept inside');
+eq(DB.crc32(new TextEncoder().encode('The quick brown fox jumps over the lazy dog')), 0x414FA339, 'CRC-32');
+const zf = DB.zip([{ name: 'a.txt', data: 'hello' }, { name: 'images/b.bin', data: new Uint8Array([1, 2, 3]) }], new Date(2026, 11, 4, 12, 0, 0));
+const zv = new DataView(zf.buffer);
+eq([zv.getUint32(0, true), zv.getUint32(zf.length - 22, true), zv.getUint16(zf.length - 12, true)], [0x04034b50, 0x06054b50, 2], 'zip headers and file count');
+eq(zf.length, 30 + 5 + 5 + 30 + 12 + 3 + 46 + 5 + 46 + 12 + 22, 'zip size');
+
 console.log((failed ? 'FAILED ' : 'All passed: ') + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

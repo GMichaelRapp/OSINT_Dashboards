@@ -564,6 +564,50 @@ legend { font-size: 12.5px; font-weight: 600; padding: 0 4px }
 @media (max-width: 560px) { .mi-body { grid-template-columns: minmax(0, 1fr) } }
 .mlocal { color: var(--check) } .mlocal code { font-size: 11.5px }
 input.bad { border-color: var(--fix) !important; box-shadow: 0 0 0 1px var(--fix) }
+
+/* ---------- embeds ---------- */
+html.is-embed { --appbar-h: 0px; padding: 0 } html.is-embed body { background: transparent } html.is-embed body::before { display: none }
+.pv.emb .wrap { max-width: none } .pv.emb .pgrid { padding-block: 6px 12px } .pv.emb .v-head { padding-top: 14px }
+.emb-foot { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: baseline; font-size: 12.5px; color: var(--muted); padding: 8px 0 12px; border-top: 1px solid var(--line) }
+.emb-foot .emb-open { font-weight: 600; text-decoration: none } .emb-foot .emb-open:hover { text-decoration: underline }
+/* ---------- pictures of panels (drawn off screen, then saved) ---------- */
+.snap { background: var(--surface); color: var(--ink); font: 15px/1.5 var(--font-ui) }
+.snap .snap-in { padding: 14px } .snap .pgrid { padding: 0; gap: 0 }
+.snap .p-foot, .snap .p-src, .snap .t-table .tbl-bar, .snap .maplibregl-control-container, .snap .glwait, .snap .tl details, .snap .mnav, .snap .cmp-range { display: none !important }
+.snap .tl-list { max-height: 640px; overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent); mask-image: linear-gradient(180deg, #000 85%, transparent) }
+.snap .tl .tbl-bar .pg { display: none }
+.snap-foot { order: 9; display: grid; gap: 4px; border-top: 1px solid var(--line); padding-top: 9px; font-size: 12.5px; line-height: 1.45; color: var(--muted) }
+.snap-src { font-family: var(--font-read); font-size: 13px; color: var(--ink); overflow-wrap: anywhere } .snap-src b { font-family: var(--font-ui); font-weight: 600 }
+.snap-note { font-style: italic } .snap-dis { color: var(--check); font-weight: 600 }
+.snap-link { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 14px } .snap-link b { color: var(--accent); font-weight: 600 }
+.snap-miss { display: grid; place-items: center; background: var(--sheet); border: 1px dashed var(--line); color: var(--muted); font-size: 13px; border-radius: 6px; text-align: center; padding: 8px }
+/* the share picture */
+.scard { width: 600px; height: 315px; display: grid; grid-template-columns: minmax(0, 1fr); background: var(--surface); color: var(--ink); overflow: hidden; border-top: 6px solid var(--accent); font: 15px/1.4 var(--font-ui) }
+.scard.has-pic { grid-template-columns: minmax(0, 1fr) 210px }
+.sc-text { padding: 20px 26px 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; height: 309px }
+.sc-t { font-family: var(--font-read); font-size: 31px; line-height: 1.08; font-weight: 600; letter-spacing: -.01em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden }
+.pv.hf-sans .sc-t { font-family: var(--font-ui); font-weight: 750; letter-spacing: -.02em }
+.sc-d { font-size: 13.5px; line-height: 1.4; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.sc-figs { display: flex; gap: 22px; margin-top: auto; align-items: flex-end } .sc-f { min-width: 0; max-width: 170px }
+.sc-v { font-size: 25px; font-weight: 700; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.sc-l { font-size: 11px; line-height: 1.25; color: var(--muted); margin-top: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden }
+.sc-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; font: 11px var(--font-mono); color: var(--muted); border-top: 1px solid var(--line); padding-top: 8px; white-space: nowrap; overflow: hidden }
+.sc-figs + .sc-foot { margin-top: 12px }
+.sc-pic { width: 210px; height: 309px; object-fit: cover; display: block }
+/* the Substack and embed dialogs */
+.modal.wide { width: min(880px, 100%) }
+.sb-list { display: grid; gap: 3px; max-height: 230px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--sheet) }
+.sb-sec { font-size: 11.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-top: 6px }
+.sb-list label { display: flex; gap: 8px; align-items: baseline; font-size: 13.5px; flex-wrap: wrap } .sb-list small { color: var(--muted) } .sb-list code { font-size: 11px; color: var(--faint) }
+.sb-prog { font-size: 13.5px; color: var(--muted) }
+.sb-items { display: grid; gap: 10px }
+.sb-it { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; align-items: start; border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: var(--sheet) }
+.sb-it img { width: 150px; max-height: 170px; object-fit: contain; object-position: top; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; display: block }
+.sb-it .sb-ico { width: 150px; height: 84px; display: grid; place-items: center; background: var(--surface); border: 1px dashed var(--line); border-radius: 4px; font-size: 24px; color: var(--accent) }
+.sb-it b { display: block } .sb-it small { display: block; color: var(--muted); font-size: 12.5px; margin: 2px 0 6px } .sb-it .bad-t { color: var(--fix) }
+.sb-it code { display: block; overflow-wrap: anywhere; font-size: 12px; margin-bottom: 6px } .sb-it .row { gap: 6px }
+.modal textarea.em-code { min-height: 90px }
+@media (max-width: 560px) { .sb-it { grid-template-columns: minmax(0, 1fr) } .sb-it img, .sb-it .sb-ico { width: 100% } }
 </style>
 <style id="zh-about-css">
 /* About box, shared by Zero History's tools. Uses the tool's own --accent when it has one. */
@@ -2693,6 +2737,7 @@ var OMR = (function () {
       // the first drawing goes in with the style: a GeoJSON source that starts empty may not redraw when its data arrives
       var first = render(p, { markers: L.markers, theme: dark ? 'dark' : 'light', selected: '', symScale: L.symbolScale, txtScale: L.textScale, u: u, mpp: 1000, place: {}, ratio: ratio, dark: dark });
       var opts = { container: el, style: withData(res.style, first.fc, u, L, true), attributionControl: false, dragRotate: false, pitchWithRotate: false, touchPitch: false, cooperativeGestures: !!o.cooperative, fadeDuration: 0, maxPitch: 60 };
+      if (o.keepPixels) { opts.preserveDrawingBuffer = true; opts.canvasContextAttributes = { preserveDrawingBuffer: true }; opts.interactive = false; opts.pixelRatio = Math.max(2, window.devicePixelRatio || 1); } // a map drawn to be saved as a picture
       if (o.bounds) { opts.bounds = o.bounds; opts.fitBoundsOptions = { padding: Math.min(60, (el.clientWidth || 600) * 0.08), maxZoom: o.maxZoom || 10 }; }
       else { opts.center = p.view.center; opts.zoom = zoomFor(p.view.zoom, el.clientWidth || 700); opts.bearing = p.view.bearing || 0; opts.pitch = p.view.pitch || 0; }
       try { m = new ML.Map(opts); } catch (err) { api.error = 'This browser could not draw the map (' + err.message + ').'; if (o.onError) o.onError(api.error); return; }
@@ -3034,7 +3079,7 @@ var DB = (function () {
 
   // ---- the project ----
   function blank() {
-    return { app: 'OSINT Dashboard Builder', format: FORMAT, meta: { title: 'Untitled dashboard', eyebrow: '', dek: '', byline: '', compiled: '', license: '', cover: blankCover() },
+    return { app: 'OSINT Dashboard Builder', format: FORMAT, meta: { title: 'Untitled dashboard', eyebrow: '', dek: '', byline: '', compiled: '', license: '', url: '', share: '', cover: blankCover() },
       style: blankStyle(), sources: [], datasets: [], timelines: [], maps: [], sections: [{ id: 'main', title: 'Overview', desc: '' }], panels: [], disputes: [], gaps: [] };
   }
   function blankStyle() { return { accent: '', align: 'left', width: 'normal', cards: 'card', headFont: 'serif', stats: true, gap: 'normal', flow: 'dense', sections: 'tabs' }; }
@@ -3128,6 +3173,7 @@ var DB = (function () {
     if (typeof raw.format === 'number' && raw.format > FORMAT) fixes.push('This file was saved by a newer version of the tool. Some parts may not show.');
     var m = raw.meta || {};
     ['title', 'eyebrow', 'dek', 'byline', 'compiled', 'license'].forEach(function (k) { p.meta[k] = str(m[k], 2000); });
+    p.meta.url = pageURL(m.url); p.meta.share = /^data:/i.test(str(m.share)) ? '' : mediaSrc(m.share, '');
     var y = raw.style && typeof raw.style === 'object' ? raw.style : {}, yd = blankStyle();
     p.style = { accent: hex(y.accent), align: pick(y.align, ['left', 'center'], yd.align), width: pick(y.width, ['normal', 'wide', 'full'], yd.width), cards: pick(y.cards, ['card', 'flat', 'shadow'], yd.cards),
       headFont: pick(y.headFont, ['serif', 'sans'], yd.headFont), stats: y.stats !== false, gap: pick(y.gap, ['tight', 'normal', 'roomy'], yd.gap),
@@ -3287,12 +3333,102 @@ var DB = (function () {
     rows.sort(function (a, b) { return order[a.level] - order[b.level]; });
     return { rows: rows, unrated: unrated };
   }
+  // ---- sharing: the published address, embed codes, link previews, and a zip of files ----
+  // The address where the exported page lives, such as https://you.github.io/repo/. Only http(s); the #part is dropped.
+  function pageURL(u) {
+    u = clean(u); if (!u || u.length > 2000) return '';
+    if (/^http:\/\//i.test(u)) u = 'https://' + u.slice(7);
+    if (!/^https:\/\/[^\s"'<>]+$/i.test(u)) return '';
+    return u.replace(/#.*$/, '');
+  }
+  // A path next to the page (share.png), resolved against the page's address; full https addresses pass through.
+  function absURL(rel, base) {
+    rel = clean(rel); if (!rel) return ''; if (/^https:\/\//i.test(rel)) return rel; base = pageURL(base); if (!base) return '';
+    var root = base.replace(/[?].*$/, ''); root = /\/$/.test(root) ? root : root.replace(/[^\/]*$/, '');
+    return root + rel.replace(/^\.\//, '');
+  }
+  function withParam(base, k, v) { var u = base.replace(/#.*$/, ''); return u + (u.indexOf('?') >= 0 ? '&' : '?') + k + (v === '' ? '' : '=' + encodeURIComponent(v).replace(/%3A/gi, ':')); }
+  // What an embed shows: the whole dashboard, one section, or one panel. Written into the address as ?embed=all, ?embed=section:ID or ?embed=ID.
+  function embedSrc(base, what, theme) {
+    base = pageURL(base); if (!base) return '';
+    var u = withParam(base, 'embed', what && what !== 'all' ? what : 'all');
+    return theme === 'light' || theme === 'dark' ? withParam(u, 'theme', theme) : u;
+  }
+  function parseEmbed(search) {
+    var q = String(search || '').replace(/^\?/, ''), out = null, theme = '';
+    q.split('&').forEach(function (kv) {
+      var i = kv.indexOf('='), k = decodeURIComponent((i < 0 ? kv : kv.slice(0, i)).replace(/\+/g, ' ')), v = i < 0 ? '' : decodeURIComponent(kv.slice(i + 1).replace(/\+/g, ' '));
+      if (k === 'embed') { v = clean(v); out = !v || v === 'all' ? { kind: 'all', id: '' } : /^section:[\w.-]{1,60}$/.test(v) ? { kind: 'section', id: v.slice(8) } : /^[\w.-]{1,60}$/.test(v) ? { kind: 'panel', id: v } : { kind: 'all', id: '' }; }
+      if (k === 'theme' && (v === 'light' || v === 'dark')) theme = v;
+    });
+    if (out) out.theme = theme;
+    return out;
+  }
+  function escA(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // Markdown down to one plain line, for descriptions and alt text.
+  function plainText(md, max) {
+    var t = str(md).replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim();
+    max = max || 300; return t.length > max ? t.slice(0, max - 1).replace(/\s+\S*$/, '') + '…' : t;
+  }
+  // Two forms of embed code: one with a few lines of script that let the frame grow to fit, and one that is the frame alone, for sites that strip scripts.
+  var RESIZE_JS = "(function(){if(window.__osintDashFit)return;window.__osintDashFit=1;window.addEventListener('message',function(e){var d=e.data;if(!d||d.type!=='osint-dashboard:height'||!(d.height>0))return;var fs=document.querySelectorAll('iframe[data-osint-dashboard]');for(var i=0;i<fs.length;i++)if(fs[i].contentWindow===e.source)fs[i].style.height=Math.min(20000,Math.ceil(d.height))+'px';});})();";
+  function embedCode(o) {
+    var src = embedSrc(o.base, o.what, o.theme); if (!src) return null;
+    var h = Math.max(120, Math.min(6000, Math.round(+o.height || 600)));
+    var frame = '<iframe src="' + escA(src) + '" title="' + escA(o.title || 'Dashboard') + '" width="100%" height="' + h + '" style="border:0;width:100%;max-width:100%;display:block" loading="lazy" allow="fullscreen; autoplay; encrypted-media; picture-in-picture" allowfullscreen';
+    return { src: src, plain: frame + '></iframe>', fit: frame + ' data-osint-dashboard></iframe>\n<script>' + RESIZE_JS + '<\/script>' };
+  }
+  // oEmbed: a small file next to the page that tells sites which support it how to embed the dashboard from its link.
+  function oembed(meta, base, height, thumb) {
+    var src = embedSrc(base, 'all', ''); if (!src) return null;
+    var h = Math.max(300, Math.min(4000, Math.round(+height || 900))), o = { version: '1.0', type: 'rich', title: str(meta.title, 300), provider_name: 'OSINT Dashboard Builder', provider_url: 'https://github.com/gmichaelrapp/OSINT_Dashboards', width: 800, height: h,
+      html: '<iframe src="' + escA(src) + '" title="' + escA(meta.title) + '" width="800" height="' + h + '" style="border:0;width:100%;max-width:100%" loading="lazy" allowfullscreen></iframe>' };
+    if (meta.byline) o.author_name = str(meta.byline, 200);
+    if (thumb) { o.thumbnail_url = thumb; o.thumbnail_width = 1200; o.thumbnail_height = 630; }
+    return JSON.stringify(o, null, 1) + '\n';
+  }
+  // The <title> and link-preview tags for an exported page. Without a published address it is the title and description alone.
+  function headTags(meta) {
+    var t = str(meta.title) || 'Dashboard', d = plainText(meta.dek, 300) || 'A sourced dashboard made with the OSINT Dashboard Builder.', base = pageURL(meta.url), img = absURL(meta.share, base);
+    var h = '<meta name="description" content="' + escA(d) + '">\n<title>' + escA(t) + '</title>\n<meta property="og:type" content="website">\n<meta property="og:title" content="' + escA(t) + '">\n<meta property="og:description" content="' + escA(d) + '">\n';
+    if (meta.byline) h += '<meta name="author" content="' + escA(meta.byline) + '">\n';
+    if (base) h += '<link rel="canonical" href="' + escA(base) + '">\n<meta property="og:url" content="' + escA(base) + '">\n<link rel="alternate" type="application/json+oembed" href="' + escA(absURL('oembed.json', base)) + '" title="' + escA(t) + '">\n';
+    if (img) h += '<meta property="og:image" content="' + escA(img) + '">\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="' + escA(img) + '">\n';
+    else h += '<meta name="twitter:card" content="summary">\n';
+    return h + '<meta name="twitter:title" content="' + escA(t) + '">\n<meta name="twitter:description" content="' + escA(d) + '">';
+  }
+  // A .zip with no compression (PNGs are compressed already). files: [{ name, data: Uint8Array }].
+  var CRC = null;
+  function crc32(b) {
+    if (!CRC) { CRC = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRC[n] = c >>> 0; } }
+    var x = 0xFFFFFFFF; for (var i = 0; i < b.length; i++) x = CRC[(x ^ b[i]) & 255] ^ (x >>> 8); return (x ^ 0xFFFFFFFF) >>> 0;
+  }
+  function utf8(s) { s = unescape(encodeURIComponent(s)); var a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }
+  function zip(files, when) {
+    var d = when || new Date(), time = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1), date = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+    var parts = [], central = [], off = 0;
+    function hdr(sig, n) { var b = new DataView(new ArrayBuffer(n)); b.setUint32(0, sig, true); return b; }
+    files.forEach(function (f) {
+      var name = utf8(f.name), data = typeof f.data === 'string' ? utf8(f.data) : f.data, crc = crc32(data);
+      var lh = hdr(0x04034b50, 30); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true); lh.setUint16(10, time, true); lh.setUint16(12, date, true); lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, name.length, true); lh.setUint16(28, 0, true);
+      var ch = hdr(0x02014b50, 46); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, time, true); ch.setUint16(14, date, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, name.length, true); ch.setUint32(42, off, true);
+      parts.push(new Uint8Array(lh.buffer), name, data); central.push(new Uint8Array(ch.buffer), name);
+      off += 30 + name.length + data.length;
+    });
+    var csize = central.reduce(function (a, b) { return a + b.length; }, 0), end = hdr(0x06054b50, 22);
+    end.setUint16(8, files.length, true); end.setUint16(10, files.length, true); end.setUint32(12, csize, true); end.setUint32(16, off, true);
+    var all = parts.concat(central, [new Uint8Array(end.buffer)]), out = new Uint8Array(off + csize + 22), p = 0;
+    all.forEach(function (a) { out.set(a, p); p += a.length; });
+    return out;
+  }
+
   function sizeOf(p) { try { return JSON.stringify(p).length; } catch (e) { return 0; } }
 
   return { FORMAT: FORMAT, COL_TYPES: COL_TYPES, PANEL_TYPES: PANEL_TYPES, LOOKS: LOOKS, MEDIA_KINDS: MEDIA_KINDS, FRAMES: FRAMES, SPANS: SPANS, RATIOS: RATIOS, snapSpan: snapSpan, rowsOf: rowsOf, mediaSrc: mediaSrc, isLocal: isLocal, parseTime: parseTime, fmtTime: fmtTime, videoLink: videoLink, audioLink: audioLink, embedLink: embedLink, mediaCfg: mediaCfg, mediaItem: mediaItem, blankCover: blankCover, MAX_SERIES: MAX_SERIES, byCategorySplit: byCategorySplit, scatterPoints: scatterPoints, trend: trend, dateMs: dateMs,
     addRow: addRow, setCell: setCell, addColumn: addColumn, removeColumn: removeColumn, moveColumn: moveColumn, appendCSV: appendCSV, blankStyle: blankStyle, spanOf: spanOf, widthOf: widthOf, mapFrom: mapFrom, hex: hex, keyOf: keyOf, parseCSV: parseCSV, toCSV: toCSV, csvCell: csvCell, num: num, normDate: normDate, showDate: showDate,
     guessType: guessType, datasetFromCSV: datasetFromCSV, coerce: coerce, retype: retype, colIndex: colIndex, colOfType: colOfType, bucketOf: bucketOf, statValue: statValue, byCategory: byCategory,
-    overTime: overTime, reduce: reduce, fmt: fmt, niceTicks: niceTicks, blank: blank, nextId: nextId, normalize: normalize, sourceState: sourceState, rowCites: rowCites, audit: audit, sizeOf: sizeOf };
+    overTime: overTime, reduce: reduce, fmt: fmt, niceTicks: niceTicks, blank: blank, nextId: nextId, normalize: normalize, sourceState: sourceState, rowCites: rowCites, audit: audit, sizeOf: sizeOf,
+    pageURL: pageURL, absURL: absURL, embedSrc: embedSrc, parseEmbed: parseEmbed, embedCode: embedCode, oembed: oembed, headTags: headTags, plainText: plainText, crc32: crc32, zip: zip };
 })();
 </script>
 <script id="app">
@@ -3338,6 +3474,14 @@ var DB = (function () {
     if (!(saved && saved.project && load(saved.project, true))) load(boot.project || DB.blank(), true);
     else savedAt = saved.savedAt ? new Date(saved.savedAt) : null;
   } else load(boot.project || DB.blank(), true);
+  // A published page opened as an embed (?embed=…) shows one panel, one section, or everything, without the app bar.
+  var EMBED = PUBLISHED ? DB.parseEmbed(location.search) : null;
+  if (EMBED) {
+    var ex = EMBED.kind === 'panel' && by(P.panels, EMBED.id), es = EMBED.kind === 'section' && by(P.sections, EMBED.id);
+    if (ex) { ex.span = 12; ex.rows = 1; ui.sec = ex.section; } else if (es) ui.sec = es.id; else EMBED.kind = 'all';
+    document.documentElement.classList.add('is-embed');
+    if (EMBED.theme) applyTheme(EMBED.theme);
+  }
 
   // ---------- helpers ----------
   function by(list, id) { for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i]; return null; }
@@ -4209,8 +4353,9 @@ var DB = (function () {
 
   // ---------- app bar ----------
   function renderBar() {
+    if (EMBED) { $('bar').hidden = true; return; }
     var theme = lsGet(THEME_KEY) || 'auto';
-    $('bar').innerHTML = '<div class="wrap gut"><div class="brand"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="1.5" width="6.5" height="15" rx="1.5" fill="var(--accent)"/><rect x="1.5" y="10" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>' + (PUBLISHED ? esc(P.meta.title) : 'OSINT Dashboard Builder <button type="button" class="zh-ver" data-zh-about="news" title="Quick start, what’s new and about"><small>v1.2.2</small></button>') + '</div>' +
+    $('bar').innerHTML = '<div class="wrap gut"><div class="brand"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="10" y="1.5" width="6.5" height="15" rx="1.5" fill="var(--accent)"/><rect x="1.5" y="10" width="6.5" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>' + (PUBLISHED ? esc(P.meta.title) : 'OSINT Dashboard Builder <button type="button" class="zh-ver" data-zh-about="news" title="Quick start, what’s new and about"><small>v1.3</small></button>') + '</div>' +
       (PUBLISHED ? '' : '<div class="tabs" role="tablist"><button role="tab" data-mode="view" aria-selected="' + (ui.mode === 'view') + '">View</button><button role="tab" data-mode="edit" aria-selected="' + (ui.mode === 'edit') + '">Edit</button></div>') +
       '<span class="status" id="status"></span><span class="spacer"></span>' +
       (PUBLISHED ? '<button class="btn small" id="getData">Get the data</button>' :
@@ -4220,6 +4365,8 @@ var DB = (function () {
       '<button data-act="example">Open the Silk Road example<small>Money, places, sentences, and the docket</small></button><hr>' +
       '<button data-act="save">Save dashboard (.json)<small>Everything, to reopen and keep editing</small></button><hr>' +
       '<button data-act="publish">Export publishable page (.html)<small>One file, view only, ready for GitHub Pages</small></button>' +
+      '<button data-act="substack">Export for Substack…<small>Each panel as a picture with its sources, linked to the live page; a share picture; a post kit</small></button>' +
+      '<button data-act="embed">Embed on another site…<small>Code for WordPress, Ghost, beehiiv or any page that takes HTML</small></button>' +
       '<button data-act="list">Export source list (.json)<small>Opens in the OSINT Citation Generator</small></button>' +
       '<button data-act="notes">Export footnotes (.md)<small>Every source in full, in OSINT Style Guide form</small></button>' +
       '</div></details>') +
@@ -4238,6 +4385,8 @@ var DB = (function () {
   function act(k) {
     if (k === 'new') return modal({ title: 'Start a new dashboard?', body: '<p>This clears the dashboard kept in this browser. Save it to a file first if you want to keep it.</p>', actions: [{ label: 'Cancel' }, { label: 'Save first', fn: function () { act('save'); return false; } }, { label: 'Start new', danger: true, fn: function () { P = DB.blank(); ui.sec = P.sections[0].id; ui.pid = ui.did = ui.sid = null; fileDirty = false; touch(); ui.mode = 'edit'; ui.etab = 'data'; render(); } }] });
     if (k === 'open') return $('fileIn').click();
+    if (k === 'substack') return substackModal();
+    if (k === 'embed') return embedModal();
     if (k === 'example') return fetch('examples/silk-road-dashboard.json').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) { askReplace(function () { if (load(j)) { fileDirty = false; touch(); ui.mode = 'view'; render(); toast('Opened the Silk Road example'); } }); })
       .catch(function () { modal({ title: 'The example is not next to this page', body: '<p>The example lives in the repository at <code>examples/silk-road-dashboard.json</code>. Download it and open it with <b>File → Open a file</b>.</p>', actions: [{ label: 'OK', primary: true }] }); });
     if (k === 'save') { download(slug(P.meta.title) + '.json', JSON.stringify(P) + '\n', 'application/json'); fileDirty = false; status(); return; }
@@ -4245,8 +4394,14 @@ var DB = (function () {
     if (k === 'notes') return download(slug(P.meta.title) + '-footnotes.md', '# Sources: ' + P.meta.title + '\n\n' + P.sources.map(function (s, i) { return (i + 1) + '. ' + O.toMarkdown(built(s.fields, '').seg) + '\n'; }).join('') + '\n_Formatted to the OSINT Style Guide v1.5. Check each citation against its source before publishing._\n', 'text/markdown');
     if (k === 'publish') {
       var issues = DB.audit(P, O, TYPES, TEXT_KEYS).rows.filter(function (r) { return r.level === 'fix'; });
-      var files = localFiles(), go = function () { var data = JSON.stringify({ mode: 'published', project: P }).replace(/</g, '\\u003c'); download('index.html', SELF.replace(/(<script type="application\/json" id="db-data">)[\s\S]*?(<\/script>)/, function (_, a, b) { return a + data + b; }), 'text/html');
-        if (files.length) modal({ title: 'Put ' + (files.length > 1 ? 'these ' + files.length + ' files' : 'this file') + ' next to the page', body: '<p>The page plays or shows ' + (files.length > 1 ? 'them' : 'it') + ' from the same folder it sits in. On GitHub Pages, upload ' + (files.length > 1 ? 'them' : 'it') + ' to the repository with these names:</p><ul>' + files.map(function (f) { return '<li><code>' + esc(f) + '</code></li>'; }).join('') + '</ul><p class="hint">GitHub takes files up to 100 MB, but pages load faster with video under about 25 MB. For anything longer, a YouTube, Vimeo or Internet Archive link is easier on readers.</p>', actions: [{ label: 'OK', primary: true }] }); };
+      var files = localFiles(), base = DB.pageURL(P.meta.url), go = function () {
+        var data = JSON.stringify({ mode: 'published', project: P }).replace(/</g, '\\u003c');
+        download('index.html', SELF.replace(/(<script type="application\/json" id="db-data">)[\s\S]*?(<\/script>)/, function (_, a, b) { return a + data + b; }).replace(/<meta name="description" content="[^"]*">\s*<title>[^<]*<\/title>/, function () { return DB.headTags(P.meta); }), 'text/html');
+        if (files.length || base) modal({ title: files.length ? 'Put ' + (files.length > 1 ? 'these ' + files.length + ' files' : 'this file') + ' next to the page' : 'Exported for ' + base,
+          body: (files.length ? '<p>The page ' + (files.length === 1 && files[0] === P.meta.share ? 'uses' : 'plays or shows') + ' ' + (files.length > 1 ? 'them' : 'it') + ' from the same folder it sits in. On GitHub Pages, upload ' + (files.length > 1 ? 'them' : 'it') + ' to the repository with these names:</p><ul>' + files.map(function (f) { return '<li><code>' + esc(f) + '</code>' + (f === P.meta.share ? ' (the share picture)' : '') + '</li>'; }).join('') + '</ul><p class="hint">GitHub takes files up to 100 MB, but pages load faster with video under about 25 MB. For anything longer, a YouTube, Vimeo or Internet Archive link is easier on readers.</p>' : '') +
+            (base ? '<p>Link previews and embed codes point to <code>' + esc(base) + '</code>. So that sites which read oEmbed can embed the dashboard from a pasted link, also upload <code>oembed.json</code> next to the page.</p>' : ''),
+          actions: (base ? [{ label: 'Save oembed.json', fn: function () { saveOembed(); return false; } }] : []).concat([{ label: 'OK', primary: true }]) });
+      };
       if (issues.length) return modal({ title: issues.length + ' thing' + (issues.length > 1 ? 's' : '') + ' to fix before publishing', body: '<ul>' + issues.slice(0, 8).map(function (r) { return '<li>' + esc(r.msg) + '</li>'; }).join('') + (issues.length > 8 ? '<li>…and ' + (issues.length - 8) + ' more. See Edit → Check.</li>' : '') + '</ul>', actions: [{ label: 'Review in Check', fn: function () { ui.mode = 'edit'; ui.etab = 'audit'; render(); } }, { label: 'Export anyway', primary: true, fn: go }] });
       return go();
     }
@@ -4256,6 +4411,7 @@ var DB = (function () {
     var out = [], add = function (u) { if (u && DB.isLocal(u) && out.indexOf(u) < 0) out.push(u); };
     P.panels.forEach(function (x) { if (x.type === 'media') x.cfg.items.forEach(function (it) { if (x.cfg.kind !== 'embed') add(it.src); add(it.poster); }); });
     if (P.meta.cover) add(P.meta.cover.img);
+    add(P.meta.share);
     return out;
   }
   function askReplace(fn) {
@@ -4305,6 +4461,7 @@ var DB = (function () {
   function renderView() {
     if (ui.mode !== 'view') return;
     if (!by(P.sections, ui.sec)) ui.sec = P.sections[0].id;
+    if (EMBED && EMBED.kind !== 'all') return renderEmbedPart();
     var m = P.meta, sec = by(P.sections, ui.sec), panels = P.panels.filter(function (x) { return x.section === ui.sec; });
     var nsrc = {}; P.panels.forEach(function (x) { panelCites(x).forEach(function (c) { if (c.src) nsrc[c.src] = 1; }); }); P.timelines.forEach(function (t) { t.events.forEach(function (e) { e.cites.forEach(function (c) { nsrc[c.src] = 1; }); }); });
     var rated = P.sources.some(function (s) { return zone(s.fields); }), y = P.style;
@@ -4323,7 +4480,8 @@ var DB = (function () {
       '<section class="box"><h3>Reading the sources</h3><ul><li>Every panel lists its sources under <b>Sources</b>. Each source is an OSINT Style Guide footnote: <i>Author, "Title," Location [Description] (Publisher: Date) URL: Locator.</i></li><li>Where a data set cites row by row, each row\'s source appears in its tooltip and in the table.</li><li><b>Show the numbers</b> opens the values behind a chart; <b>CSV</b> downloads them.</li>' +
       (rated ? '<li>Ratings use the Admiralty scale: a letter for the source (A reliable to F unknown) and a number for the information (1 confirmed to 6 unknown).<div class="zgrid"><span class="h"></span>' + 'ABCDEF'.split('').map(function (l) { return '<span class="h">' + l + '</span>'; }).join('') + [1, 2, 3, 4, 5, 6].map(function (n) { return '<span class="h">' + n + '</span>' + 'ABCDEF'.split('').map(function (l) { return '<span style="background:' + ZC[O.zoneOf(l + n)] + '">' + l + n + '</span>'; }).join(''); }).join('') + '</div></li>' : '') + '</ul></section></div>' +
       '<footer class="foot">' + (m.license ? esc(m.license) + ' · ' : '') + 'Citations follow the <a href="https://gmichaelrapp.github.io/OSINT_Cites/" target="_blank" rel="noopener">OSINT Style Guide</a>. Made with the <a href="' + TOOL_URL + '" target="_blank" rel="noopener">OSINT Dashboard Builder</a>. Map outlines: Natural Earth.' + (P.panels.some(glMap) ? ' Basemaps: OpenFreeMap, OpenMapTiles, OpenStreetMap contributors; drawn with MapLibre.' : '') + '</footer></div>';
-    fitCharts(); mountMaps(); if (long) watchSections();
+    if (EMBED) { $('view').classList.add('emb'); $('view').firstChild.insertAdjacentHTML('beforeend', embFoot()); }
+    fitCharts(); mountMaps(); if (long) watchSections(); postHeight();
   }
   // The page's look (Edit → Page & style): accent color, widths, panel style, header.
   function mix(hex, t) { var n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(function (v) { return Math.round(v + (255 - v) * t); }); return '#' + c.map(function (v) { return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
@@ -5083,6 +5241,8 @@ var DB = (function () {
     var ACC = ['#0F4761', '#2A78D6', '#1B7F5B', '#B7472A', '#7A3E9D', '#B8860B', '#C2185B', '#37474F'];
     $('epane').innerHTML = '<div class="form" style="margin-block:16px 60px"><h2>Page</h2>' + f('title', 'Title', 'Silk Road, by the Numbers', 'Also the browser tab title of an exported page.') + f('eyebrow', 'Line above the title', 'Case file · United States v. Ulbricht') + f('dek', 'Summary', 'One or two sentences on what the dashboard shows and what it is built from', 'Markdown works here: **bold**, *italic*, [links](https://…).', true) +
       '<div class="fgrid">' + f('byline', 'Byline', 'Your name or outlet') + f('compiled', 'Compiled on', '2026-10-22') + '</div>' + f('license', 'License or credit line', 'CC BY 4.0', 'Shown in the footer.') +
+      '<h2 style="margin-top:8px">Sharing</h2>' + f('url', 'Published address', 'https://you.github.io/my-dashboard/', 'Where the exported page lives. Pictures for Substack link back to it, embed codes point to it, and link previews need it.') +
+      f('share', 'Share picture', 'share.png', 'The picture shown when the link is shared. <b>File → Export for Substack</b> makes one, <code>share.png</code>, to upload next to the page.') +
       '<h2 style="margin-top:8px">Style</h2>' +
       '<fieldset><legend>Accent color</legend><p class="hint" style="margin-bottom:8px">Used for links, the selected section tab and highlights. In dark mode it is lightened so it stays readable.</p><div class="row" style="flex-wrap:wrap;gap:8px">' + ACC.map(function (c) { return '<button type="button" class="accsw" data-acc="' + c + '" style="--c:' + c + '" aria-label="Accent ' + c + '" aria-pressed="' + (y.accent === c) + '"></button>'; }).join('') +
       '<label class="check">Custom <input type="color" id="accPick" value="' + esc(y.accent || '#0F4761') + '" aria-label="Custom accent color"></label><button type="button" class="btn small" data-acc="">Default</button></div></fieldset>' +
@@ -5139,6 +5299,391 @@ var DB = (function () {
     renderEdit();
   });
 
+
+  // ---------- embeds: the published page, cut down to one panel, one section, or the whole dashboard ----------
+  // ?embed=p3, ?embed=section:main or ?embed=all on a published page shows just that, with no app bar, and tells the page around it how tall it is.
+  function embFoot() {
+    var base = DB.pageURL(P.meta.url) || location.href.replace(/[?#].*$/, ''), to = base + (EMBED.kind === 'panel' ? '#' + EMBED.id : '');
+    if (EMBED.kind === 'all') return '<div class="emb-foot"><span></span><a class="emb-open" href="' + esc(to) + '" target="_blank" rel="noopener">Open in a new tab ↗</a></div>';
+    return '<div class="emb-foot"><span>' + (EMBED.kind === 'all' ? '' : 'From <a href="' + esc(base) + '" target="_blank" rel="noopener">' + esc(P.meta.title) + '</a>' + (P.meta.byline ? ' · ' + esc(P.meta.byline) : '') + ' · ') +
+      'Citations follow the <a href="https://gmichaelrapp.github.io/OSINT_Cites/" target="_blank" rel="noopener">OSINT Style Guide</a></span><a class="emb-open" href="' + esc(to) + '" target="_blank" rel="noopener">' + (EMBED.kind === 'all' ? 'Open in a new tab ↗' : 'Open the full dashboard ↗') + '</a></div>';
+  }
+  function renderEmbedPart() {
+    var e = EMBED, sec = e.kind === 'section' ? by(P.sections, e.id) : null;
+    var ps = e.kind === 'panel' ? P.panels.filter(function (x) { return x.id === e.id; }) : P.panels.filter(function (x) { return x.section === e.id; });
+    var ids = ps.map(function (x) { return x.id; }), disp = P.disputes.filter(function (d) { return d.refs.some(function (r) { return ids.indexOf(r) >= 0; }); });
+    applyStyle($('view')); $('view').classList.add('emb');
+    $('view').innerHTML = '<div class="wrap gut">' + (sec ? '<h2 class="sec-h">' + esc(sec.title) + '</h2>' + (sec.desc ? '<div class="sec-desc prose">' + md(sec.desc) + '</div>' : '') : '') +
+      (ps.length ? '<div class="pgrid">' + ps.map(function (x) { return renderPanel(x); }).join('') + '</div>' : '<p class="empty">Nothing to show here.</p>') +
+      (disp.length ? '<section class="box" id="disputes"><h3>Where the sources disagree</h3>' + disp.map(function (d) { return '<details><summary>' + esc(d.title || 'Untitled') + '</summary><p>' + esc(d.text) + '</p></details>'; }).join('') + '</section>' : '') +
+      embFoot() + '</div>';
+    fitCharts(); mountMaps(); postHeight();
+  }
+  function postHeight() {
+    if (!EMBED || window.parent === window) return;
+    var h = Math.ceil(document.documentElement.getBoundingClientRect().height); if (!h || h === postHeight.last) return; postHeight.last = h;
+    try { window.parent.postMessage({ type: 'osint-dashboard:height', height: h, embed: EMBED.kind === 'all' ? 'all' : EMBED.kind === 'section' ? 'section:' + EMBED.id : EMBED.id }, '*'); } catch (err) { /* the page around it is gone */ }
+  }
+
+  // ---------- pictures of panels ----------
+  // Substack runs no embedded pages, so a panel goes into a post as a picture. A panel is drawn off screen at the width of the picture,
+  // copied with the page's own styles into an SVG, and painted onto a canvas at twice the size. Pictures, and the map's canvas, are copied in as data.
+  var SNAP_W = { col: 720, wide: 1100 };
+  function sheetText() {
+    var out = [];
+    for (var i = 0; i < document.styleSheets.length; i++) { var rules = null; try { rules = document.styleSheets[i].cssRules; } catch (e) { rules = null; } if (rules) for (var j = 0; j < rules.length; j++) out.push(rules[j].cssText); }
+    return out.join('\n');
+  }
+  function withTheme(theme, fn) {
+    var root = document.documentElement, prev = root.getAttribute('data-theme'), set = theme === 'light' || theme === 'dark';
+    if (set) root.setAttribute('data-theme', theme);
+    var back = function () { if (!set) return; if (prev) root.setAttribute('data-theme', prev); else root.removeAttribute('data-theme'); };
+    return Promise.resolve().then(fn).then(function (v) { back(); return v; }, function (e) { back(); throw e; });
+  }
+  function makeStage(width) {
+    var st = document.createElement('div'); applyStyle(st); st.classList.add('snap');
+    st.style.cssText = 'position:fixed;left:-30000px;top:0;width:' + width + 'px;pointer-events:none;z-index:-1';
+    st.setAttribute('aria-hidden', 'true'); document.body.appendChild(st);
+    return st;
+  }
+  function eager(st) { st.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; }); }
+  function imagesReady(st) {
+    var ims = [].slice.call(st.querySelectorAll('img'));
+    return Promise.race([Promise.all(ims.map(function (im) { return im.complete ? 0 : new Promise(function (ok) { im.addEventListener('load', ok); im.addEventListener('error', ok); }); })), new Promise(function (ok) { setTimeout(ok, 10000); })]);
+  }
+  function blobData(blob) { return new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = no; r.readAsDataURL(blob); }); }
+  function inlineSrc(src) {
+    if (!src || /^data:/.test(src)) return Promise.resolve(src || null);
+    return fetch(src, { mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(blobData).catch(function () { return null; });
+  }
+  function rasterize(node, scale) {
+    var box = node.getBoundingClientRect(), W = Math.ceil(box.width), H = Math.ceil(box.height);
+    var live = [node].concat([].slice.call(node.querySelectorAll('*'))), seen = {}, list = [];
+    live.forEach(function (el) { if (el.tagName === 'IMG') { var s = el.currentSrc || el.src; if (s && !seen[s]) { seen[s] = 1; list.push(s); } } });
+    return Promise.all(list.map(inlineSrc)).then(function (data) {
+      var got = {}; list.forEach(function (s, i) { got[s] = data[i]; });
+      var cl = node.cloneNode(true), dead = [cl].concat([].slice.call(cl.querySelectorAll('*')));
+      live.forEach(function (a, i) {
+        var b = dead[i]; if (!b) return;
+        var cs = getComputedStyle(a);
+        if (b.style) b.style.fontSize = cs.fontSize; // sizes set in vw would be read against the picture, not the window
+        if (a.tagName === 'CANVAS') {
+          var r = a.getBoundingClientRect(), im = document.createElement('img'), url = '';
+          try { url = a.toDataURL('image/png'); } catch (e) { url = ''; }
+          im.setAttribute('style', a.getAttribute('style') || ''); im.style.width = r.width + 'px'; im.style.height = r.height + 'px';
+          im.style.display = cs.display === 'inline' ? 'inline-block' : cs.display; im.style.position = cs.position; im.style.left = cs.left; im.style.top = cs.top; im.style.verticalAlign = cs.verticalAlign;
+          if (url) im.setAttribute('src', url); im.setAttribute('alt', '');
+          b.replaceWith(im);
+        } else if (a.tagName === 'IMG') {
+          var s = got[a.currentSrc || a.src];
+          b.removeAttribute('srcset'); b.removeAttribute('sizes'); b.removeAttribute('loading');
+          if (s) b.setAttribute('src', s);
+          else { var rr = a.getBoundingClientRect(), ph = document.createElement('div'); ph.className = 'snap-miss'; ph.style.width = Math.max(40, rr.width) + 'px'; ph.style.height = Math.max(40, rr.height) + 'px'; ph.textContent = 'Picture: see the interactive version'; b.replaceWith(ph); }
+        }
+      });
+      var css = sheetText(), names = {}; css.replace(/(--[\w-]+)\s*:/g, function (_, n) { names[n] = 1; });
+      var rs = getComputedStyle(node), vars = Object.keys(names).map(function (n) { var v = rs.getPropertyValue(n).trim(); return v ? n + ':' + v : ''; }).filter(Boolean).join(';');
+      cl.style.cssText += ';' + vars + ';position:static;left:auto;top:auto;margin:0;width:' + W + 'px;z-index:auto';
+      var wrap = document.createElement('div');
+      wrap.setAttribute('style', vars + ';width:' + W + 'px;height:' + H + 'px;overflow:hidden;background:' + rs.backgroundColor + ';color:' + rs.color);
+      var sty = document.createElement('style'); sty.textContent = css; wrap.appendChild(sty); wrap.appendChild(cl);
+      var xml = new XMLSerializer().serializeToString(wrap).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+      var s2 = H * scale > 16000 ? Math.max(1, 16000 / H) : scale, PW = Math.round(W * s2), PH = Math.round(H * s2);
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + PW + '" height="' + PH + '" viewBox="0 0 ' + W + ' ' + H + '"><foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' + xml + '</foreignObject></svg>';
+      return new Promise(function (ok, no) {
+        var im = new Image();
+        im.onload = function () {
+          setTimeout(function () { // Safari paints a foreignObject a moment after it says it has loaded
+            try {
+              var c = document.createElement('canvas'); c.width = PW; c.height = PH; var ctx = c.getContext('2d');
+              ctx.fillStyle = rs.backgroundColor && rs.backgroundColor !== 'rgba(0, 0, 0, 0)' ? rs.backgroundColor : '#fff'; ctx.fillRect(0, 0, PW, PH);
+              ctx.drawImage(im, 0, 0, PW, PH);
+              c.toBlob(function (bl) { if (bl) ok({ blob: bl, w: PW, h: PH }); else no(new Error('The browser could not save the picture.')); }, 'image/png');
+            } catch (err) { no(new Error('This browser will not save panels as pictures. Chrome, Edge and Firefox do.')); }
+          }, 40);
+        };
+        im.onerror = function () { no(new Error('The browser could not draw this panel as a picture.')); };
+        im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      });
+    });
+  }
+  function shortURL(u) { return String(u || '').replace(/^https?:\/\//, '').replace(/[?#].*$/, '').replace(/\/(index\.html?)?$/, ''); }
+  function statText(x) { var c = x.cfg; if (c.mode === 'data') { var d = dataOf(x.dataset); return d ? fmtV(DB.statValue(d, c), c) : '–'; } return c.value || '–'; }
+  function srcIds(x) { var ids = []; panelCites(x).forEach(function (c) { if (c.src && sourceOf(c.src) && ids.indexOf(c.src) < 0) ids.push(c.src); }); return ids; }
+  function snapSources(x) {
+    var ids = srcIds(x); if (!ids.length) return '';
+    var show = ids.slice(0, 2).map(function (id) { return esc(fnPlain(sourceOf(id).fields, '').replace(/\.\s*$/, '')); });
+    return '<b>' + (ids.length > 1 ? 'Sources' : 'Source') + ':</b> ' + show.join('; ') + (ids.length > 2 ? '; and ' + (ids.length - 2) + ' more.' : '.');
+  }
+  function disputed(x) { return P.disputes.some(function (d) { return d.refs.indexOf(x.id) >= 0; }); }
+  // What goes under a panel's picture: its sources, any dispute, what the picture leaves out, and where to find the live version.
+  function finishSnap(st, x, o) {
+    st.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    st.querySelectorAll('.p-foot, .p-src').forEach(function (el) { el.remove(); });
+    eager(st);
+    var panel = st.querySelector('.panel'); if (!panel) return;
+    var notes = [], d = dataOf(x.dataset), base = DB.pageURL(P.meta.url), h = '';
+    if (x.type === 'table' && d) { var ps = +x.cfg.pageSize || 10; if (d.rows.length > ps) notes.push('Showing ' + ps + ' of ' + d.rows.length.toLocaleString('en-US') + ' rows. Search and sort them all in the interactive version.'); }
+    if (x.type === 'timeline') { var t = tlOf(x.cfg.timeline); if (t && t.events.length > 6) notes.push(t.events.length + ' events in all. Read every one, with its sources, in the interactive version.'); }
+    if (x.type === 'media' && /^(video|audio|embed)$/.test(x.cfg.kind)) notes.push(x.cfg.kind === 'embed' ? 'Opens in the interactive version.' : 'Plays in the interactive version.');
+    if (glMap(x)) notes.push('Basemap: OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors.');
+    if (o.cite) { var sl = snapSources(x); if (sl) h += '<div class="snap-src">' + sl + '</div>'; }
+    if (disputed(x)) h += '<div class="snap-dis">The sources disagree on this. The interactive version sets out where.</div>';
+    notes.forEach(function (n) { h += '<div class="snap-note">' + esc(n) + '</div>'; });
+    if (o.link) h += '<div class="snap-link"><span>' + esc(P.meta.title) + (P.meta.byline ? ' · ' + esc(P.meta.byline) : '') + '</span>' + (base ? '<span>Explore it, with every source: <b>' + esc(shortURL(base)) + '</b></span>' : '') + '</div>';
+    if (h) panel.insertAdjacentHTML('beforeend', '<div class="snap-foot">' + h + '</div>');
+  }
+  // A map on a real basemap is drawn again for the picture, keeping its pixels, and saved once its tiles are in.
+  function mountSnapMap(st, x) {
+    var el = st.querySelector('[data-glmap]'); if (!el) return Promise.resolve(null);
+    el.setAttribute('data-on', '1');
+    var spec = glSpec(x); if (!spec) return Promise.resolve(null);
+    return mapLibs(spec.needSym).then(function () {
+      return new Promise(function (ok) {
+        var api = null, done = false, t = null, fin = function () { if (done) return; done = true; clearTimeout(t); var w = el.querySelector('.glwait'); if (w) w.remove(); ok(api); };
+        t = setTimeout(fin, 25000);
+        api = OMR.mount(el, spec.p, { bounds: spec.bounds, maxZoom: spec.maxZoom, scale: spec.scale, keepPixels: true,
+          onReady: function (a) { if (a.error) glNote(el, a.error); fillKey(el, x, spec, a); var m = a.map; if (!m) return fin(); m.once('idle', function () { setTimeout(fin, 200); }); m.triggerRepaint(); },
+          onError: function (msg) { glFail(el, x, msg); fin(); } });
+      });
+    }, function () { glFail(el, x, 'The map library could not be loaded, which usually means no internet connection.'); return null; });
+  }
+  function snapPanel(x, o) {
+    var y = Object.assign({}, x, { span: 12, rows: 1 }), keep = { pw: ui.pw[x.id], open: ui.open[x.id], nums: ui.nums[x.id], tbl: ui.tbl[x.id], tlf: ui.tlf[x.id] };
+    ui.open[x.id] = false; ui.nums[x.id] = false; delete ui.tbl[x.id]; delete ui.tlf[x.id];
+    var st = makeStage(o.width), api = null;
+    var draw = function () { st.innerHTML = '<div class="snap-in"><div class="pgrid">' + renderPanel(y) + '</div></div>'; };
+    draw();
+    if (['line', 'bar', 'scatter', 'pie', 'map'].indexOf(x.type) >= 0) { var b0 = st.querySelector('.p-body'); if (b0 && b0.clientWidth) { ui.pw[x.id] = b0.clientWidth; draw(); } }
+    finishSnap(st, x, o);
+    var put = function (k, v) { if (v === undefined) delete ui[k][x.id]; else ui[k][x.id] = v; };
+    var restore = function () { put('pw', keep.pw); put('open', keep.open); put('nums', keep.nums); put('tbl', keep.tbl); put('tlf', keep.tlf); if (api) api.destroy(); st.remove(); };
+    return (glMap(x) ? mountSnapMap(st, x).then(function (a) { api = a; }) : Promise.resolve())
+      .then(function () { return imagesReady(st); }).then(function () { return rasterize(st, 2); })
+      .then(function (r) { restore(); return r; }, function (e) { restore(); throw e; });
+  }
+  // The share picture, 1200 × 630: what a link to the dashboard shows when it is posted, and a social image for the Substack post.
+  function shareCard() {
+    var st = makeStage(600), m = P.meta, base = DB.pageURL(m.url);
+    var figs = P.panels.filter(function (x) { return x.type === 'stat' && !needs(x, dataOf(x.dataset)); }).slice(0, 3);
+    var cv = m.cover && m.cover.img ? m.cover : null;
+    st.innerHTML = '<div class="scard' + (cv ? ' has-pic' : '') + '"><div class="sc-text">' + (m.eyebrow ? '<div class="eyebrow">' + esc(m.eyebrow) + '</div>' : '') + '<div class="sc-t">' + esc(m.title) + '</div>' +
+      (m.dek ? '<div class="sc-d">' + esc(DB.plainText(m.dek, 260)) + '</div>' : '') +
+      (figs.length ? '<div class="sc-figs">' + figs.map(function (x) { var v = statText(x); return '<div class="sc-f"><div class="sc-v" style="font-size:' + (v.length <= 8 ? 25 : v.length <= 11 ? 21 : 17) + 'px">' + esc(v) + '</div><div class="sc-l">' + esc(x.title || x.sub) + '</div></div>'; }).join('') + '</div>' : '') +
+      '<div class="sc-foot"><span>' + esc(m.byline || 'Sourced dashboard') + '</span><span>' + esc(base ? shortURL(base) : 'Interactive, with every source') + '</span></div></div>' +
+      (cv ? '<img class="sc-pic" src="' + esc(mres(cv.img)) + '" alt="" referrerpolicy="no-referrer">' : '') + '</div>';
+    eager(st);
+    return imagesReady(st).then(function () { return rasterize(st, 2); }).then(function (r) { st.remove(); return r; }, function (e) { st.remove(); throw e; });
+  }
+  // How tall an embed will be, for the frame-only code: the content drawn off screen at a common article width.
+  function measureEmbed(what) {
+    var st = makeStage(760), ps;
+    if (what === 'all') { var first = P.style.sections === 'scroll' ? null : P.sections[0].id; ps = P.panels.filter(function (x) { return !first || x.section === first; }); }
+    else if (/^section:/.test(what)) ps = P.panels.filter(function (x) { return x.section === what.slice(8); });
+    else ps = P.panels.filter(function (x) { return x.id === what; }).map(function (x) { return Object.assign({}, x, { span: 12, rows: 1 }); });
+    var keep = {}, draw = function () { st.innerHTML = '<div class="wrap">' + (what === 'all' ? headHTML(P.meta, P.style, '') : '') + '<div class="pgrid">' + ps.map(function (x) { return renderPanel(x); }).join('') + '</div></div>'; };
+    draw();
+    // charts are drawn at the width they will show at, as on the page
+    st.querySelectorAll('.panel[data-cw]').forEach(function (el) { var b = el.querySelector('.p-body'), id = el.id.slice(3); if (b && b.clientWidth && !(id in keep)) { keep[id] = ui.pw[id]; ui.pw[id] = b.clientWidth; } });
+    draw();
+    Object.keys(keep).forEach(function (id) { if (keep[id] === undefined) delete ui.pw[id]; else ui.pw[id] = keep[id]; });
+    st.querySelectorAll('[data-glmap]').forEach(function (el) { el.setAttribute('data-on', '1'); });
+    st.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    var h = st.getBoundingClientRect().height, disp = what !== 'all' && ps.some(disputed); st.remove();
+    return Math.ceil(h + (what === 'all' ? 320 : /^section:/.test(what) ? 120 : 64) + (disp ? 110 : 0));
+  }
+  function saveBlob(name, blob) {
+    try { var url = URL.createObjectURL(blob), a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(url); }, 4000); toast('Saving ' + name); }
+    catch (e) { toast('This browser blocked the download.'); }
+  }
+  function copyPicture(blob) {
+    if (!navigator.clipboard || !navigator.clipboard.write || !window.ClipboardItem) return toast('This browser cannot copy pictures. Use Save instead.');
+    navigator.clipboard.write([new window.ClipboardItem({ 'image/png': blob })]).then(function () { toast('Copied. Paste it into your Substack draft.'); }, function () { toast('The browser would not copy the picture. Use Save instead.'); });
+  }
+  function urlField(id) {
+    var v = P.meta.url || '';
+    return '<div class="field wide"><span>Published address</span><input id="' + id + '" value="' + esc(v) + '" placeholder="https://you.github.io/my-dashboard/" class="' + (v && !DB.pageURL(v) ? 'bad' : '') + '" inputmode="url" spellcheck="false">' +
+      '<small>Where the exported page lives online (File → Export publishable page, then put it on GitHub Pages or your site). Also under Edit → Page &amp; style.</small></div>';
+  }
+  function bindURL(back, id, then) {
+    back.addEventListener('input', function (e) { if (e.target.id !== id) return; P.meta.url = e.target.value.trim(); e.target.classList.toggle('bad', !!P.meta.url && !DB.pageURL(P.meta.url)); touch(); if (then) { clearTimeout(bindURL.t); bindURL.t = setTimeout(then, 300); } });
+  }
+
+  // ---------- File → Export for Substack ----------
+  // Links Substack embeds by itself (YouTube, Vimeo, Spotify, SoundCloud, Datawrapper): those go in as links, not pictures.
+  function substackLinks(x) {
+    if (x.type !== 'media' || (x.cfg.kind !== 'video' && x.cfg.kind !== 'embed')) return [];
+    var out = [];
+    x.cfg.items.forEach(function (it) {
+      var v = x.cfg.kind === 'video' ? DB.videoLink(it.src) : null, e = x.cfg.kind === 'embed' ? DB.embedLink(it.src) : null;
+      if (e && e.video) v = e.video;
+      if (v && (v.host === 'youtube' || v.host === 'vimeo')) out.push({ url: watchURL(v), label: v.label, cap: it.cap || it.label || '' });
+      else if (e && (e.label === 'Spotify' || e.label === 'SoundCloud')) out.push({ url: it.src, label: e.label, cap: it.cap || it.label || '' });
+      else if (e && e.label === 'Datawrapper') out.push({ url: e.url, label: 'Datawrapper', cap: it.cap || it.label || '' });
+    });
+    return out.length === x.cfg.items.length ? out : [];
+  }
+  function altText(x) {
+    var d = dataOf(x.dataset), t = x.title || '', parts = [], cut = function (s, n) { s = String(s).replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…' : s; };
+    if (x.type === 'stat') return cut((t ? t + ': ' : '') + statText(x) + (x.cfg.delta ? ' (' + x.cfg.delta + ')' : '') + (x.sub ? '. ' + x.sub : ''), 400);
+    if (x.type === 'text') return cut(DB.plainText(x.cfg.text || x.cfg.md || '', 600) || t, 600);
+    if (x.type === 'media') return cut(x.cfg.items.map(function (it) { return it.alt || it.cap || ''; }).filter(Boolean).join('; ') || t, 600);
+    parts.push(TYPE_NAMES[x.type] + (t ? ': ' + t : '') + (x.sub ? '. ' + x.sub : ''));
+    if (d && ['line', 'bar', 'pie', 'scatter'].indexOf(x.type) >= 0) {
+      try { var nt = numbersTable(x, d); if (nt.rows.length) parts.push(nt.rows.slice(0, 8).map(function (r) { return r.map(function (v) { return typeof v === 'number' ? DB.fmt(v, 'full') : v == null ? '–' : v; }).join(' '); }).join('; ') + (nt.rows.length > 8 ? '; and ' + (nt.rows.length - 8) + ' more' : '')); } catch (e) { /* the numbers are in the live version */ }
+    }
+    if (x.type === 'table' && d) parts.push(d.rows.length.toLocaleString('en-US') + ' rows; columns: ' + d.columns.filter(function (c) { return c.type !== 'quote'; }).map(function (c) { return c.label; }).join(', '));
+    return cut(parts.join('. '), 600);
+  }
+  function captionText(x) {
+    var n = srcIds(x).length, base = DB.pageURL(P.meta.url);
+    return (n ? (n === 1 ? 'One source' : n + ' sources') + ', cited in full' : 'Sources') + (base ? ' in the interactive version: ' + base + '#' + x.id : ' in the interactive version.');
+  }
+  function fileName(n, x) { return 'images/' + (n < 10 ? '0' : '') + n + '-' + x.id + '-' + slug(x.title || TYPE_NAMES[x.type]).slice(0, 40) + '.png'; }
+  var SB = null;
+  function freeSB() { if (SB && SB.urls) SB.urls.forEach(function (u) { URL.revokeObjectURL(u); }); SB = null; }
+  function substackModal() {
+    var list = P.sections.map(function (s) {
+      var ps = P.panels.filter(function (x) { return x.section === s.id; }); if (!ps.length) return '';
+      return (P.sections.length > 1 ? '<div class="sb-sec">' + esc(s.title) + '</div>' : '') + ps.map(function (x) {
+        var on = x.type !== 'text' && !needs(x, dataOf(x.dataset)), ln = substackLinks(x).length;
+        return '<label><input type="checkbox" data-sbp="' + esc(x.id) + '"' + (on ? ' checked' : '') + '> <span>' + esc(x.title || TYPE_NAMES[x.type]) + '</span> <small>' + esc(TYPE_NAMES[x.type]) + (ln ? ' · goes in as a link Substack embeds' : '') + '</small> <code>' + esc(x.id) + '</code></label>';
+      }).join('');
+    }).join('');
+    if (!P.panels.length) return modal({ title: 'Nothing to export yet', body: '<p>Add some panels first.</p>', actions: [{ label: 'OK', primary: true }] });
+    var back = modal({ title: 'Export for Substack', body:
+      '<p>Substack doesn’t run embedded pages, so each panel goes into the post as a picture, with its sources under it and the address of the interactive version, where readers can explore the data and check every source. Videos and Datawrapper charts in media panels go in as links, which Substack embeds by itself.</p>' +
+      urlField('sbUrl') +
+      '<fieldset><legend>Panels</legend><div class="row" style="margin-bottom:6px"><button type="button" class="btn small" data-sball="1">All</button><button type="button" class="btn small" data-sball="0">None</button></div><div class="sb-list">' + list + '</div></fieldset>' +
+      '<div class="fgrid"><div class="field"><span>Width</span><select id="sbW"><option value="col">Substack’s column (1440 pixels wide)</option><option value="wide">Wide (2200 pixels wide)</option></select></div>' +
+      '<div class="field"><span>Colors</span><select id="sbT"><option value="light">Light, like a Substack post</option><option value="dark">Dark</option></select></div></div>' +
+      '<div style="display:grid;gap:4px"><label class="check"><input type="checkbox" id="sbSrc" checked> Put each panel’s sources under its picture</label>' +
+      '<label class="check"><input type="checkbox" id="sbLink" checked> Put the title and the address of the interactive version under each picture</label></div>' +
+      '<div id="sbOut"></div>',
+      actions: [{ label: 'Close', fn: function () { freeSB(); } }, { label: 'Make the pictures', primary: true, fn: function (m) { runSubstack(m); return false; } }] });
+    back.querySelector('.modal').classList.add('wide');
+    bindURL(back, 'sbUrl');
+    back.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-sball')) { back.querySelectorAll('[data-sbp]').forEach(function (c) { c.checked = b.getAttribute('data-sball') === '1'; }); return; }
+      if (!SB) return;
+      var it = b.hasAttribute('data-sbi') ? SB.items[+b.getAttribute('data-sbi')] : null, w = b.getAttribute('data-sbw');
+      if (b.id === 'sbZip') return zipSubstack();
+      if (b.id === 'sbKit') { var ta = $('sbKitText'); return copy(ta.value, ta); }
+      if (b.id === 'sbShareSave' && SB.share) return saveBlob('share.png', SB.share.blob);
+      if (b.id === 'sbShareCopy' && SB.share) return copyPicture(SB.share.blob);
+      if (!it) return;
+      if (w === 'copy') copyPicture(it.blob);
+      if (w === 'save') saveBlob(it.file.replace(/^images\//, ''), it.blob);
+      if (w === 'cap') copy(it.caption);
+      if (w === 'alt') copy(it.alt);
+      if (w === 'link') copy(it.url);
+    });
+    back.addEventListener('keydown', function (e) { if (e.key === 'Escape') freeSB(); });
+  }
+  function runSubstack(m) {
+    if (runSubstack.busy) return;
+    var ids = [].map.call(m.querySelectorAll('[data-sbp]:checked'), function (c) { return c.getAttribute('data-sbp'); });
+    if (!ids.length) return toast('Pick at least one panel.');
+    var o = { width: SNAP_W[$('sbW').value] || 720, theme: $('sbT').value, cite: $('sbSrc').checked, link: $('sbLink').checked };
+    var out = $('sbOut'), btn = m.querySelector('.modal > .row .btn.primary'), items = [], share = null, n = 0;
+    runSubstack.busy = true; if (btn) btn.disabled = true; freeSB();
+    withTheme(o.theme, function () {
+      var chain = Promise.resolve();
+      ids.forEach(function (id, k) {
+        chain = chain.then(function () {
+          var x = panelOf(id); if (!x) return;
+          out.innerHTML = '<p class="sb-prog" role="status">Drawing ' + (k + 1) + ' of ' + ids.length + ': ' + esc(x.title || TYPE_NAMES[x.type]) + '…</p>';
+          var links = substackLinks(x);
+          if (links.length) { links.forEach(function (l) { items.push({ x: x, url: l.url, label: l.label, caption: l.cap }); }); return; }
+          return snapPanel(x, o).then(function (r) { n++; items.push({ x: x, blob: r.blob, w: r.w, h: r.h, file: fileName(n, x), alt: altText(x), caption: captionText(x), url: DB.pageURL(P.meta.url) ? DB.pageURL(P.meta.url) + '#' + x.id : '' }); },
+            function (err) { items.push({ x: x, error: (err && err.message) || String(err) }); });
+        });
+      });
+      return chain.then(function () { out.innerHTML = '<p class="sb-prog" role="status">Drawing the share picture…</p>'; return shareCard().then(function (r) { share = r; }, function () { share = null; }); });
+    }).then(function () {
+      runSubstack.busy = false; if (btn) btn.disabled = false;
+      SB = { items: items, share: share, urls: [] };
+      if (share && !P.meta.share) { P.meta.share = 'share.png'; touch(); }
+      showSubstack(out);
+    }, function (err) { runSubstack.busy = false; if (btn) btn.disabled = false; out.innerHTML = '<div class="hintbox">' + esc((err && err.message) || 'Something went wrong drawing the pictures.') + '</div>'; });
+  }
+  function postKit() {
+    var m = P.meta, base = DB.pageURL(m.url), L = [];
+    L.push('# Substack kit: ' + m.title, '');
+    L.push('Interactive version: ' + (base || '(set the published address under Edit → Page & style, then export again)'), '');
+    L.push('Substack does not run embedded pages. Add each picture below to the post, give it the alt text and caption shown, and point readers to the interactive version, where they can explore the data and read every source. A button with the link ("Explore the interactive dashboard") works well at the end of the post.', '');
+    SB.items.forEach(function (it, i) {
+      L.push('## ' + (i + 1) + '. ' + (it.x.title || TYPE_NAMES[it.x.type]), '');
+      if (it.error) { L.push('Could not be drawn: ' + it.error, ''); return; }
+      if (!it.blob) { L.push('Paste this link on its own line in the post; Substack embeds ' + it.label + ' by itself:', '', it.url, ''); if (it.caption) L.push('Caption: ' + it.caption, ''); return; }
+      L.push('Picture: ' + it.file + ' (' + it.w + ' × ' + it.h + ')');
+      if (it.url) L.push('Link: ' + it.url);
+      L.push('Alt text: ' + it.alt, 'Caption: ' + it.caption, '');
+    });
+    if (SB.share) L.push('## Share picture', '', 'Picture: share.png (1200 × 630). Upload it next to the published page, then export the page again, so links to the dashboard show it. It also works as the post’s social preview image.', '');
+    L.push('---', 'Made with the OSINT Dashboard Builder. Citations follow the OSINT Style Guide.');
+    return L.join('\n') + '\n';
+  }
+  function showSubstack(out) {
+    var mk = function (b) { var u = URL.createObjectURL(b); SB.urls.push(u); return u; }, made = SB.items.filter(function (it) { return it.blob; }).length;
+    out.innerHTML = '<h3 style="margin:8px 0 4px">' + made + ' picture' + (made === 1 ? '' : 's') + (SB.items.length > made ? ', ' + (SB.items.length - made) + ' other' + (SB.items.length - made === 1 ? '' : 's') : '') + '</h3>' +
+      '<p class="hint">Copy a picture and paste it into the Substack editor, or save them all and drag them in. Give each its alt text, and link it, or its caption, to the interactive version.</p>' +
+      '<div class="row" style="margin-bottom:10px"><button type="button" class="btn primary" id="sbZip">Save everything (.zip)</button><button type="button" class="btn" id="sbKit">Copy the post kit</button></div>' +
+      '<div class="sb-items">' + SB.items.map(function (it, i) {
+        var t = esc(it.x.title || TYPE_NAMES[it.x.type]);
+        if (it.error) return '<div class="sb-it"><div class="sb-ico" aria-hidden="true">!</div><div><b>' + (i + 1) + '. ' + t + '</b><small class="bad-t">' + esc(it.error) + '</small></div></div>';
+        if (!it.blob) return '<div class="sb-it"><div class="sb-ico" aria-hidden="true">▶</div><div><b>' + (i + 1) + '. ' + t + '</b><small>' + esc(it.label) + ': paste this link on its own line in the post, and Substack embeds it.</small><code>' + esc(it.url) + '</code><div class="row"><button type="button" class="btn small" data-sbi="' + i + '" data-sbw="link">Copy link</button></div></div></div>';
+        return '<div class="sb-it"><img src="' + mk(it.blob) + '" alt=""><div><b>' + (i + 1) + '. ' + t + '</b><small>' + esc(it.file.replace(/^images\//, '')) + ' · ' + it.w + ' × ' + it.h + '</small><div class="row"><button type="button" class="btn small primary" data-sbi="' + i + '" data-sbw="copy">Copy picture</button><button type="button" class="btn small" data-sbi="' + i + '" data-sbw="save">Save</button><button type="button" class="btn small" data-sbi="' + i + '" data-sbw="alt">Copy alt text</button><button type="button" class="btn small" data-sbi="' + i + '" data-sbw="cap">Copy caption</button>' + (it.url ? '<button type="button" class="btn small" data-sbi="' + i + '" data-sbw="link">Copy link</button>' : '') + '</div></div></div>';
+      }).join('') +
+      (SB.share ? '<div class="sb-it"><img src="' + mk(SB.share.blob) + '" alt=""><div><b>Share picture</b><small>share.png · 1200 × 630. What a link to the dashboard shows when it is posted: upload it next to the published page and export the page again. It works as the post’s social preview image too.</small><div class="row"><button type="button" class="btn small" id="sbShareCopy">Copy picture</button><button type="button" class="btn small" id="sbShareSave">Save</button></div></div></div>' : '') +
+      '</div><details style="margin-top:10px"><summary>Post kit</summary><textarea readonly id="sbKitText" aria-label="Post kit">' + esc(postKit()) + '</textarea></details>' +
+      (DB.pageURL(P.meta.url) ? '' : '<div class="hintbox" style="margin-top:10px">No published address yet, so the pictures don’t say where the interactive version is. Add it above and make the pictures again.</div>');
+  }
+  function zipSubstack() {
+    var files = [], its = SB.items.filter(function (it) { return it.blob; }), all = its.map(function (it) { return it.blob.arrayBuffer(); });
+    if (SB.share) all.push(SB.share.blob.arrayBuffer());
+    Promise.all(all).then(function (bufs) {
+      its.forEach(function (it, i) { files.push({ name: it.file, data: new Uint8Array(bufs[i]) }); });
+      if (SB.share) files.push({ name: 'share.png', data: new Uint8Array(bufs[bufs.length - 1]) });
+      files.push({ name: 'post-kit.md', data: postKit() });
+      saveBlob(slug(P.meta.title) + '-substack.zip', new Blob([DB.zip(files)], { type: 'application/zip' }));
+    }, function () { toast('The pictures could not be read back to make the .zip. Save them one at a time.'); });
+  }
+
+  // ---------- File → Embed on another site ----------
+  function saveOembed() {
+    var base = DB.pageURL(P.meta.url); if (!base) return toast('Add the published address first.');
+    download('oembed.json', DB.oembed(P.meta, base, measureEmbed('all'), DB.absURL(P.meta.share, base)), 'application/json');
+  }
+  function embedModal() {
+    var what = '<option value="all">The whole dashboard</option>' + (P.sections.length > 1 ? '<optgroup label="One section">' + P.sections.map(function (s) { return '<option value="section:' + esc(s.id) + '">' + esc(s.title) + '</option>'; }).join('') + '</optgroup>' : '') +
+      (P.panels.length ? '<optgroup label="One panel">' + P.panels.map(function (x) { return '<option value="' + esc(x.id) + '"' + (x.id === ui.pid ? ' selected' : '') + '>' + esc((x.title || TYPE_NAMES[x.type]) + ' (' + x.id + ')') + '</option>'; }).join('') + '</optgroup>' : '');
+    var back = modal({ title: 'Embed on another site', body:
+      '<p>Embed code puts the live dashboard, or one section or panel of it, on any page that takes HTML: WordPress, Ghost, beehiiv, Zero History, or your own site. Readers can hover, sort, open the sources and play the media, just as on the full page. Substack doesn’t accept embed code; use <b>File → Export for Substack</b> there.</p>' +
+      urlField('emUrl') +
+      '<div class="fgrid"><div class="field"><span>What to embed</span><select id="emWhat">' + what + '</select></div><div class="field"><span>Colors</span><select id="emTheme"><option value="">Follow the reader’s setting</option><option value="light">Always light</option><option value="dark">Always dark</option></select></div></div>' +
+      '<div id="emOut"></div>', actions: [{ label: 'Done', primary: true }] });
+    back.querySelector('.modal').classList.add('wide');
+    var hs = {};
+    function upd() {
+      var out = $('emOut'); if (!out) return;
+      var base = DB.pageURL(P.meta.url), w = $('emWhat').value, th = $('emTheme').value;
+      if (!base) { out.innerHTML = '<div class="hintbox">Add the published address above. Embed code points to the page you exported, wherever it lives online.</div>'; return; }
+      var x = panelOf(w), sec = /^section:/.test(w) ? by(P.sections, w.slice(8)) : null, h = hs[w] || (hs[w] = measureEmbed(w));
+      var title = x ? (x.title || TYPE_NAMES[x.type]) + ' · ' + P.meta.title : sec ? sec.title + ' · ' + P.meta.title : P.meta.title;
+      var c = DB.embedCode({ base: base, what: w, theme: th, title: title, height: h }), link = base + (x ? '#' + x.id : '');
+      out.innerHTML = '<div class="field wide"><span>Embed code</span><textarea readonly id="emFit" class="em-code" aria-label="Embed code">' + esc(c.fit) + '</textarea><small>Paste it into an HTML block (Ghost’s HTML card, WordPress’s Custom HTML block, beehiiv’s HTML snippet). It grows and shrinks to fit what it shows.</small><div class="row"><button type="button" class="btn small primary" data-emcopy="emFit">Copy embed code</button></div></div>' +
+        '<div class="field wide"><span>The frame alone, for sites that remove scripts</span><textarea readonly id="emPlain" class="em-code" aria-label="Frame only">' + esc(c.plain) + '</textarea><small>It stays ' + h + ' pixels tall. Change <code>height="' + h + '"</code> to suit.</small><div class="row"><button type="button" class="btn small" data-emcopy="emPlain">Copy</button></div></div>' +
+        '<div class="field wide"><span>Link</span><input readonly id="emLink" value="' + esc(link) + '"><div class="row"><button type="button" class="btn small" data-emcopy="emLink">Copy link</button><a class="btn small" href="' + esc(c.src) + '" target="_blank" rel="noopener">Preview the embed ↗</a></div></div>' +
+        '<h3 style="margin:10px 0 2px;font-size:15px">Link previews</h3><p class="hint">An exported page carries a title, summary and picture for link previews, and points to its <code>oembed.json</code>, which lets sites that read oEmbed turn a pasted link to the dashboard into the embed. Export the page again after changing the address or the share picture.</p>' +
+        '<div class="row"><span class="hint">' + (P.meta.share ? 'Share picture: <code>' + esc(P.meta.share) + '</code>' : 'No share picture yet. <b>Export for Substack</b> makes one.') + '</span><span class="spacer"></span><button type="button" class="btn small" id="emOe">Save oembed.json</button></div>';
+    }
+    upd(); bindURL(back, 'emUrl', upd);
+    back.addEventListener('change', function (e) { if (e.target.id === 'emWhat' || e.target.id === 'emTheme') upd(); });
+    back.addEventListener('click', function (e) { var b = e.target.closest('[data-emcopy]'); if (b) { var ta = $(b.getAttribute('data-emcopy')); copy(ta.value, ta); return; } if (e.target.id === 'emOe') saveOembed(); });
+  }
+
   // ---------- top level ----------
   function render() {
     document.title = P.meta.title + (PUBLISHED ? '' : ' · OSINT Dashboard Builder');
@@ -5149,7 +5694,11 @@ var DB = (function () {
   document.addEventListener('dragover', function (e) { if (!PUBLISHED) e.preventDefault(); });
   document.addEventListener('drop', function (e) { if (PUBLISHED) return; e.preventDefault(); var f = e.dataTransfer.files[0]; if (!f) return; var r = new FileReader(); r.onload = function () { openText(f.name, String(r.result)); }; r.readAsText(f); });
   render();
-  if (/^#[\w.-]+$/.test(location.hash) && panelOf(location.hash.slice(1))) setTimeout(function () { jumpPanel(location.hash.slice(1)); }, 150);
+  if (!EMBED && /^#[\w.-]+$/.test(location.hash) && panelOf(location.hash.slice(1))) setTimeout(function () { jumpPanel(location.hash.slice(1)); }, 150);
+  if (EMBED && window.parent !== window) {
+    if (window.ResizeObserver) new ResizeObserver(function () { postHeight(); }).observe(document.documentElement);
+    window.addEventListener('load', postHeight); setTimeout(postHeight, 700); setTimeout(postHeight, 2500);
+  }
 })();
 </script>
 <script id="zh-about">
@@ -5260,8 +5809,8 @@ var ZH_ABOUT = (function () {
 ZH_ABOUT.init({
   key: 'osint-dashboard-about',
   name: 'OSINT Dashboard Builder',
-  version: '1.2.2',
-  date: '25 November 2026',
+  version: '1.3',
+  date: '4 December 2026',
   repo: 'https://github.com/gmichaelrapp/OSINT_Dashboards',
   tagline: 'Turn spreadsheet data into a sourced dashboard and publish it as one web page. Every figure, chart, table and map carries its citations, so a reader can follow any number back to where it came from.',
   quick: [
@@ -5269,20 +5818,22 @@ ZH_ABOUT.init({
     ['Start your own and bring in data.', '**File → New dashboard**, then add a data set from a CSV file, a link, a pasted table, or by typing it in. Column types are guessed and can be changed.'],
     ['Cite it.', 'Add each source once with the Citation Generator’s fields. Cite a whole data set, or row by row with `source_id`, `locator` and `quote` columns.'],
     ['Add panels.', 'Figures, line and bar charts, scatter plots, tables, maps, timelines, text and media. Arrange them under **Layout** by dragging and resizing.'],
-    ['Check and publish.', 'The **Check** tab lists what to fix. **File → Export publishable page (.html)** gives one file for GitHub Pages, Netlify or any web host.']
+    ['Check and publish.', 'The **Check** tab lists what to fix. **File → Export publishable page (.html)** gives one file for GitHub Pages, Netlify or any web host.'],
+    ['Share it.', '**File → Export for Substack** turns panels into pictures, with their sources, that link to the live page. **File → Embed on another site** gives embed code for WordPress, Ghost, beehiiv or any page that takes HTML.']
   ],
   quickMore: 'Your work is kept in this browser between visits; **Save dashboard (.json)** keeps a copy that survives a cleared browser.',
   news: [
+    { v: '1.3', date: '4 December 2026', items: [
+      '**Export for Substack.** Each panel as a picture, with its sources and the address of the live dashboard under it, plus a share picture and a post kit of alt text and captions. Copy a picture straight into the Substack editor, or save them all as a .zip.',
+      '**Embed on another site.** Code that puts the whole dashboard, one section, or one panel on any page that takes HTML, sized to fit.',
+      '**Link previews.** Set the published address and a share picture under **Page & style**, and an exported page carries a title, summary and picture for link previews, plus an oEmbed file.'] },
     { v: '1.2.2', date: '25 November 2026', items: [
       '**About this tool.** Press the version number beside the name, or **File → About and what’s new**, for a quick start, what’s new, and where the tool comes from.',
       'Published by Zero History, and now also at [zerohistory.net/tools/dashboards](https://zerohistory.net/tools/dashboards/). The GitHub Pages address keeps working.',
       'Published dashboards are unchanged: the About box never appears in them.'] },
     { v: '1.2.1', date: '25 October 2026', items: [
       'Text in tables wraps, or can be cut to two, three or five lines with **more**, or to one line with the rest on hover.',
-      'Tables in narrow panels show each row as a card.'] },
-    { v: '1.2', date: '24 October 2026', items: [
-      '**Media panels:** pictures, galleries, before-and-after sliders, video, sound and embedded pages, each with its own caption, credit and source.',
-      '**Layout:** widths in twelfths, panels one to three rows tall, frames, and sections as tabs or one long page.'] }
+      'Tables in narrow panels show each row as a card.'] }
   ],
   about: [
     'Ten kinds of panel, grouped into sections: figures, line and area charts, bar charts, scatter plots, pie charts, tables, maps, timelines, text, and media. Under every panel are its sources as OSINT Style Guide footnotes, the numbers behind it, and a CSV download.',

@@ -18,6 +18,7 @@ It is one web page. There is nothing to install, no account, and no server. It i
 3. **Cite it.** Add each source once with the Citation Generator’s fields. Cite a whole data set, or row by row with `source_id`, `locator` and `quote` columns.
 4. **Add panels.** Figures, line and bar charts, scatter plots, tables, maps, timelines, text and media. Arrange them under **Layout** by dragging and resizing.
 5. **Check and publish.** The **Check** tab lists what to fix. **File → Export publishable page (.html)** gives one file for GitHub Pages, Netlify or any web host.
+6. **Share it.** **File → Export for Substack** turns panels into pictures with their sources that link to the live page. **File → Embed on another site** gives embed code for any page that takes HTML.
 
 Your work is kept in this browser between visits; **Save dashboard (.json)** keeps a copy that survives a cleared browser.
 
@@ -128,6 +129,8 @@ You can also drag a file onto the page.
 | Publishable page (`index.html`) | One file holding the dashboard, view only, with a **Get the data** button |
 | Source list (`.json`) | Opens in the OSINT Citation Generator with every field intact |
 | Footnotes (`.md`) | Every source as a full footnote, numbered |
+| For Substack (`.zip`) | A picture of each panel, a share picture, and a post kit. See [Sharing on Substack](#sharing-on-substack) |
+| `oembed.json` | For sites that embed from a pasted link. See [Embedding on other sites](#embedding-on-other-sites) |
 
 ## How big can it get?
 
@@ -146,6 +149,35 @@ The page will be at `https://<your-username>.github.io/<repository>/`. Add `#<pa
 If the dashboard names files to sit next to it (`media/clip.mp4`, say), the export lists them. Upload them to the repository with those names, folders included. GitHub takes files up to 100 MB, but a page loads faster with video under about 25 MB; for longer video, a YouTube, Vimeo or Internet Archive link is easier on readers.
 
 YouTube plays its videos only on pages served from a web address. Opened straight from a file on your computer, a YouTube player may refuse; on GitHub Pages it plays.
+
+## Sharing on Substack
+
+Substack doesn't run embedded pages or embed code in posts. It embeds links from a short list of services (YouTube, Vimeo, Spotify, SoundCloud, Datawrapper and a few more), and an interactive dashboard can't go in that way. So **File → Export for Substack** turns panels into pictures that send readers to the live dashboard:
+
+1. Publish the dashboard first (see below), and put its address in **Published address**.
+2. Pick the panels. Text panels are left out by default; write that text in the post itself.
+3. **Make the pictures.** Each is drawn 1440 pixels wide (Substack's column, at twice the size for sharp screens) or 2200 (wide), in light or dark. Under each picture are the panel's sources as OSINT Style Guide footnotes (the first two, and how many more), a note if the sources disagree, and the dashboard's title and address.
+4. **Copy picture** and paste into the Substack editor, or **Save everything (.zip)** and drag the pictures in. The post kit gives each one alt text, a caption, and a link to its panel on the live page (`…#p3`).
+
+Videos from YouTube or Vimeo, and Spotify, SoundCloud and Datawrapper embeds, go in as links instead: paste each on its own line and Substack embeds it.
+
+The export also makes `share.png`, 1200 × 630, from the title, summary and first three figures. Upload it next to the published page and export the page again, and links to the dashboard show it in previews; it works as the post's social image too.
+
+Pictures from other sites are copied into the picture only if their site allows it; otherwise the picture says to see the interactive version. Maps on a basemap are drawn fresh for the picture, which takes a few seconds each. Making pictures works in Chrome, Edge and Firefox; Safari may refuse.
+
+## Embedding on other sites
+
+**File → Embed on another site** gives embed code for the whole dashboard, one section, or one panel, for any page that takes HTML: Ghost's HTML card, WordPress's Custom HTML block, beehiiv's HTML snippet, or your own site. Readers can hover, sort, open the sources and play the media, as on the full page.
+
+- **Embed code** carries a few lines of script that let the frame grow and shrink to fit what it shows.
+- **The frame alone** is for sites that remove scripts. It has a fixed height, measured for you; change `height` to suit.
+- The embed follows the reader's light or dark setting, or can be set to always light or always dark.
+
+Embeds point to the published page with `?embed=` added: `?embed=p3` for a panel, `?embed=section:money` for a section, `?embed=all` for everything, and `&theme=light` or `&theme=dark` to fix the colors. They need the page on a host that lets other sites frame it; GitHub Pages does.
+
+### Link previews
+
+With a **published address** (and, if you like, a **share picture**) set under **Edit → Page & style → Sharing**, an exported page carries Open Graph and Twitter card tags, so a link to it shows the title, summary and picture wherever links get previews. It also points to `oembed.json` next to it; **Save oembed.json** in the embed dialog makes that file, and sites that read oEmbed can then embed the dashboard from a pasted link. Export the page again after changing either setting.
 
 ## Using it with an AI assistant
 
@@ -167,7 +199,7 @@ The version button and the box it opens (quick start, what’s new, about) are s
 
 ## Tests
 
-`node Tests/run.js` checks number and date reading, CSV typing, aggregation (including split bars and scatter plots), row and column editing, reading files from earlier versions (widths, heights and frames), reading video, sound and embed links, media addresses and times, footnotes, the checks (including maps from the Map Builder and media), and the example. It needs Node 18 or later and nothing else, and it runs on GitHub on every push.
+`node Tests/run.js` checks number and date reading, published addresses, embed codes, link-preview tags and the .zip writer, CSV typing, aggregation (including split bars and scatter plots), row and column editing, reading files from earlier versions (widths, heights and frames), reading video, sound and embed links, media addresses and times, footnotes, the checks (including maps from the Map Builder and media), and the example. It needs Node 18 or later and nothing else, and it runs on GitHub on every push.
 
 ## Credits and license
 
